@@ -438,6 +438,218 @@ footer{border-top:1px solid var(--border);padding:1.5rem 2.5rem;text-align:cente
 </div>
 
 
+<div class="week-entry">
+  <div class="week-header">
+    <span class="week-badge">WEEK 06</span>
+    <span class="week-title-text">Phoneme Identification &amp; Dataset Alignment Extraction</span>
+    <span class="week-date-text">June 2026</span>
+    <button class="delete-btn" onclick="deleteWeek(this)">&#10005; Remove</button>
+  </div>
+  <div class="week-body">
+    <h4>Activities I Did</h4>
+    <ul>
+      <li>Searched for and reviewed research papers related to phoneme identification in EMG-based silent speech recognition</li>
+      <li>Identified and studied the Gaddy &amp; Klein silent speech EMG dataset</li>
+      <li>Learned about phoneme alignment (TextGrid) files and how to work with them</li>
+      <li>Extracted phoneme-level data for the /EH/ and /OW/ sounds from the dataset</li>
+    </ul>
+    <h4>Materials / References Used</h4>
+    <ul>
+      <li><a href="https://aclanthology.org/2020.emnlp-main.445.pdf" target="_blank" rel="noopener noreferrer">Gaddy &amp; Klein, "Digital Voicing of Silent Speech" (EMNLP 2020)</a></li>
+      <li><a href="https://arxiv.org/pdf/2106.01933" target="_blank" rel="noopener noreferrer">Gaddy &amp; Klein, "An Improved Model for Voicing Silent Speech" (ACL 2021)</a></li>
+      <li>Gaddy Silent Speech Dataset (Zenodo)</li>
+      <li>TextGrid phoneme alignment documentation</li>
+    </ul>
+    <h4>Reflection</h4>
+    <p>
+      This week, I shifted focus toward phoneme-level identification, which is central to breaking down silent speech into classifiable units. I reviewed key papers on EMG-based silent speech voicing to better understand how prior work handles phoneme-level modeling, and used the Gaddy dataset as the basis for my own extraction. Learning to parse TextGrid alignment files was an important step, since it allowed me to precisely locate where each phoneme occurs within the raw EMG signal. By the end of the week, I successfully extracted phoneme-level data for the /EH/ and /OW/ sounds, setting up the foundation for the two-vowel classification experiment.
+    </p>
+    <div class="tags" style="margin-top:0.8rem;">
+      <span class="tag green">Literature Review</span>
+      <span class="tag blue">Phoneme Alignment</span>
+      <span class="tag purple">Data Extraction</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="week-entry">
+  <div class="week-header">
+    <span class="week-badge">WEEK 07</span>
+    <span class="week-title-text">First Classification Experiment: LDA &amp; SVM on Extracted Phoneme Data</span>
+    <span class="week-date-text">June 2026</span>
+    <button class="delete-btn" onclick="deleteWeek(this)">&#10005; Remove</button>
+  </div>
+  <div class="week-body">
+    <h4>Activities I Did</h4>
+    <ul>
+      <li>Used the phoneme-level /EH/ and /OW/ dataset extracted in Week 06 to run my first classification experiment</li>
+      <li>Implemented Linear Discriminant Analysis (LDA) and Support Vector Machine (SVM) as baseline classifiers</li>
+      <li>Trained and evaluated both models, generating confusion matrices and accuracy scores for each</li>
+      <li>Examined the results and found an accuracy gap between classes: EH was classified well while OW had much lower accuracy</li>
+      <li>Traced the cause back to class imbalance — my dataset had roughly 2x more EH segments than OW segments</li>
+      <li>Researched class imbalance as a known ML problem and looked into resampling techniques to fix it</li>
+      <li>Decided next step: re-extract/resample the dataset so EH and OW have equal sample counts before retraining</li>
+    </ul>
+    <h4>Results</h4>
+    <figure style="margin:0.8rem 0;">
+      <img src="images/results.png" alt="Number of segments per class, LDA confusion matrix, and SVM confusion matrix" style="max-width:100%; border-radius:6px;">
+      <figcaption style="font-size:0.85rem; color:#666; margin-top:0.4rem;">
+        Left: class distribution (≈2,880 EH segments vs ≈1,430 OW segments). Middle: LDA confusion matrix. Right: SVM confusion matrix.
+      </figcaption>
+    </figure>
+    <h4>Materials / References Used</h4>
+    <ul>
+      <li>Extracted phoneme dataset from Week 06 (Gaddy dataset, /EH/ &amp; /OW/ segments)</li>
+      <li>Scikit-learn documentation for LDA and SVM implementations</li>
+      <li><a href="https://arxiv.org/pdf/2209.00653" target="_blank" rel="noopener noreferrer">Effective Class-Imbalance Learning Based on SMOTE and CNNs (arXiv)</a></li>
+      <li><a href="https://arxiv.org/pdf/2004.03409" target="_blank" rel="noopener noreferrer">CSMOUTE: Combined Synthetic Oversampling and Undersampling Technique for Imbalanced Data (arXiv)</a></li>
+      <li><a href="https://mljourney.com/handling-class-imbalance-with-smote-and-other-techniques/" target="_blank" rel="noopener noreferrer">Handling Class Imbalance with SMOTE and Other Techniques — ML Journey</a></li>
+    </ul>
+    <h4>Reflection</h4>
+    <p>
+      This week marked my first real classification experiment on the extracted EH/OW dataset. Both LDA and SVM gave reasonable overall accuracy (79.2% and 77.7% respectively), but looking closer at the confusion matrices revealed a clear problem: EH was classified correctly almost every time, while OW was frequently misclassified as EH. Digging into this, I realized the issue wasn't the models themselves but the dataset — I had roughly twice as many EH segments as OW segments, so both classifiers were biased toward predicting the majority class. This is a well-documented issue in machine learning called class imbalance, where models trained on imbalanced data tend to favor the majority class and perform poorly on the minority class. Reading about it, I found that this can be addressed either at the data level (undersampling the majority class or oversampling the minority class, e.g. with SMOTE) or at the algorithm level (cost-sensitive learning, class weighting). Since I have enough EH data to spare, undersampling to get equal EH and OW sample counts seems like the simplest and most reliable fix for my case, so that's my priority for next week before retraining.
+    </p>
+    <div class="tags" style="margin-top:0.8rem;">
+      <span class="tag green">Implementation</span>
+      <span class="tag blue">LDA</span>
+      <span class="tag purple">SVM</span>
+      <span class="tag orange">Class Imbalance</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="week-entry">
+  <div class="week-header">
+    <span class="week-badge">WEEK 08</span>
+    <span class="week-title-text">Classifier v2: Five-Model Comparison &amp; Mid-Exam Preparation</span>
+    <span class="week-date-text">June 2026</span>
+    <button class="delete-btn" onclick="deleteWeek(this)">&#10005; Remove</button>
+  </div>
+  <div class="week-body">
+    <h4>Activities I Did</h4>
+    <ul>
+      <li>Built version 2 of the EMG vowel classifier using the balanced /EH/-/OW/ dataset from Week 07</li>
+      <li>Trained and compared five machine learning models: LDA, SVM (RBF kernel), Random Forest, Gradient Boosting, and a Neural Network (MLP)</li>
+      <li>Studied how each algorithm works internally and what makes them different from one another (linear vs. kernel-based vs. tree-ensemble vs. neural approaches)</li>
+      <li>Analyzed which model characteristics best match the nature of EMG feature data (128 features, moderate sample size, some class overlap)</li>
+      <li>Compared test accuracy and cross-validation accuracy across all five models to check for overfitting and generalization</li>
+      <li>Reviewed confusion matrices for each model to compare per-class (EH vs OW) performance</li>
+      <li>Started preparing slides and explanations for the mid-exam evaluation</li>
+    </ul>
+    <h4>Results</h4>
+    <figure style="margin:0.8rem 0;">
+      <img src="images/results_v2.png" alt="EMG Vowel Classifier v2 results: accuracy comparison and confusion matrices" style="max-width:100%; border-radius:6px;">
+      <figcaption style="font-size:0.85rem; color:#666; margin-top:0.4rem;">
+        Accuracy comparison (test vs. cross-validation) and confusion matrices for all five models after balancing the EH/OW class distribution. Random Forest (87.1%), Gradient Boosting (85.8%), and MLP (87.6%) clearly outperform LDA (75.2%), with SVM (83.9%) in between.
+      </figcaption>
+    </figure>
+    <h4>Materials / References Used</h4>
+    <ul>
+      <li>Scikit-learn documentation for LDA, SVM, Random Forest, Gradient Boosting, and MLPClassifier</li>
+      <li><a href="https://arxiv.org/pdf/1606.00930" target="_blank" rel="noopener noreferrer">Wainer, "Comparison of 14 Different Families of Classification Algorithms on 115 Binary Datasets" (arXiv)</a></li>
+      <li><a href="https://www.digitalsecurityforensics.org/digisecforensics/article/view/99" target="_blank" rel="noopener noreferrer">"Hand Gesture Recognition for EMG Signal Based on Different Machine Learning Methods" — comparison of SVM, Random Forest, KNN, and Gradient Boosting on EMG data</a></li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6885261/" target="_blank" rel="noopener noreferrer">"Comparison of Bagging and Boosting Ensemble Machine Learning Methods for Automated EMG Signal Classification"</a></li>
+      <li><a href="https://arxiv.org/pdf/2205.10581" target="_blank" rel="noopener noreferrer">"Evaluating Performance of ML Models for Classification Using Biomechanical/EMG Signals" — compares LDA, SVM, RF, and ensemble classifiers</a></li>
+    </ul>
+    <h4>Reflection</h4>
+    <p>
+      This week I moved beyond the two-model baseline and tested five different algorithms side by side on the balanced dataset. Studying how each one works helped me understand why their results differed: LDA assumes the classes are linearly separable with a shared covariance structure, which explains why it lagged behind the others (75.2%) once the class imbalance was removed and the true separability of EH vs OW became the limiting factor. SVM with an RBF kernel can model non-linear boundaries, which lifted accuracy to 83.9%. Random Forest and Gradient Boosting are ensemble tree-based methods that build many weak learners and combine them, and both benefited from the moderate size and non-linear structure of my 128-feature set, reaching 87.1% and 85.8%. The MLP performed best overall (87.6%), which makes sense since neural networks can learn more complex, non-linear feature interactions when given enough data, and my test and cross-validation accuracies stayed close together across all models, which reassured me that the balancing step from last week fixed the overfitting-to-majority-class issue rather than introducing a new one. Comparing per-class performance in the confusion matrices also confirmed that OW is now being predicted almost as reliably as EH across every model, which is a big improvement from Week 07. I'm now organizing all of this — the workflow, the balancing fix, and the model comparison — into a clear explanation for the mid-exam evaluation.
+    </p>
+    <div class="tags" style="margin-top:0.8rem;">
+      <span class="tag green">Implementation</span>
+      <span class="tag blue">Model Comparison</span>
+      <span class="tag purple">Neural Network</span>
+      <span class="tag orange">Mid-Exam Prep</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="week-entry">
+  <div class="week-header">
+    <span class="week-badge">WEEK 09</span>
+    <span class="week-title-text">Scaling Up: Thinking About Full Phoneme Recognition &amp; Real EMG Data Collection</span>
+    <span class="week-date-text">June 2026</span>
+    <button class="delete-btn" onclick="deleteWeek(this)">&#10005; Remove</button>
+  </div>
+  <div class="week-body">
+    <h4>Activities I Did</h4>
+    <ul>
+      <li>Started thinking beyond the 2-vowel (EH/OW) classifier and looked into what it actually takes to recognize all phonemes, not just two</li>
+      <li>Read papers to understand what problems show up once you scale from 2 classes to a full phoneme set (way more classes, way more confusion between similar sounds, way less data per class)</li>
+      <li>Questioned whether LDA/SVM/RF/GB/MLP (the models I already used) would still be good choices at this bigger scale, or if I'd need to switch to something else like CNNs or sequence models</li>
+      <li>Read about how other researchers moved from small vocabulary/phoneme setups to bigger ones and what model changes they made along the way</li>
+      <li>Started reading about how EMG data is actually collected in practice — electrode placement, skin prep, sampling rate, etc. — since so far I've only worked with the Gaddy dataset and not my own recordings</li>
+      <li>Made a list of problems I'll probably run into when I eventually record and use my own EMG data with the models I've already trained (noise, electrode placement inconsistency, cross-talk between muscles, subject-specific variation) and started thinking about how to deal with each one</li>
+    </ul>
+    <h4>Materials / References Used</h4>
+    <ul>
+      <li><a href="https://www.frontiersin.org/journals/neurorobotics/articles/10.3389/fnbot.2022.971446/full" target="_blank" rel="noopener noreferrer">Parallel Inception CNN + MFCC for sEMG Silent Speech Recognition (Frontiers, 2022)</a> — talks about how sEMG signals change a lot between subjects and why that's a real problem for building a general model</li>
+      <li><a href="https://www.researchgate.net/publication/359444644_Silent_Speech_Phoneme_Recognition_with_Facial_EMG_Data_Using_Deep_Learning" target="_blank" rel="noopener noreferrer">"Silent Speech Phoneme Recognition with Facial EMG Data Using Deep Learning"</a> — this one is actually about vowel/phoneme-level recognition using CNNs, close to what I'm trying to do next</li>
+      <li><a href="https://arxiv.org/pdf/2403.05583" target="_blank" rel="noopener noreferrer">"A Cross-Modal Approach to Silent Speech with LLM-Enhanced Recognition"</a> — has a good history section showing how accuracy/vocabulary size evolved from small HMM-based systems to Gaddy's full open-vocabulary model</li>
+      <li><a href="https://arxiv.org/pdf/1709.06818" target="_blank" rel="noopener noreferrer">"Updating the Silent Speech Challenge Benchmark with Deep Learning"</a> — good overview of the whole SSI field and why moving to more phonemes/words is hard</li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3821366/" target="_blank" rel="noopener noreferrer">"Surface Electromyography Signal Processing and Classification Techniques"</a> — explains motion artifacts and where they come from</li>
+      <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S1050641120300821" target="_blank" rel="noopener noreferrer">"Surface EMG Detection, Conditioning and Pre-processing: Best Practices" (tutorial)</a> — practical guide for people new to collecting their own sEMG signals, which is basically me right now</li>
+      <li><a href="https://www.cometasystems.com/emg-analysis-interpretation-guide/" target="_blank" rel="noopener noreferrer">"Why Surface EMG Analysis Is More Complicated: A Guide"</a> — plain-language explanation of crosstalk, electrode placement errors, and skin/electrode noise issues</li>
+    </ul>
+<h4>Reflection</h4>
+<p>
+  This week I looked past just EH vs OW and thought about the real goal — recognizing all phonemes, not just two. Two classes is easy compared to that. Papers showed that once you go to many phonemes, accuracy drops and similar sounds get confused a lot. This made me question if LDA, SVM, RF, GB, and MLP are still good enough, or if they were just easy first choices. Most recent work uses CNNs or CNN+Transformer models for bigger phoneme sets because they can learn features on their own instead of using hand-picked features like mine. So my models are probably fine as a starting point, but maybe not the final solution.
+
+  I also realized I've only used Gaddy's dataset so far, not my own recordings. That means I still don't know the real problems of collecting my own EMG data. So I started studying how it's actually done — things like electrode placement, skin prep, and motion artifacts that can cause noise or wrong signals. I also learned that even the same person can give different signals on different days. So my models are only as good as the data I feed them. I'm still learning about proper electrode placement, consistent skin prep, and recording multiple sessions per sound, so that when I do collect my own data later, the model can learn from more natural variation.
+</p>
+    <div class="tags" style="margin-top:0.8rem;">
+      <span class="tag green">Literature Review</span>
+      <span class="tag blue">Phoneme Recognition</span>
+      <span class="tag purple">Data Acquisition</span>
+      <span class="tag orange">Planning</span>
+    </div>
+  </div>
+</div>
+
+
+<div class="week-entry">
+  <div class="week-header">
+    <span class="week-badge">WEEK 10</span>
+    <span class="week-title-text">Exploring Python Libraries for Automated Model Comparison &amp; Advisor Meeting</span>
+    <span class="week-date-text">June 2026</span>
+    <button class="delete-btn" onclick="deleteWeek(this)">&#10005; Remove</button>
+  </div>
+  <div class="week-body">
+    <h4>Activities I Did</h4>
+    <ul>
+      <li>Started looking for Python libraries that can compare many ML models at once instead of testing them one by one manually</li>
+      <li>Read papers and articles about different AutoML/model-comparison tools and how they work</li>
+      <li>Discussed my model comparison results so far with my supervisor, Dr. Ruwan Ranaweera</li>
+      <li>He suggested I use the LazyPredict library to quickly compare models instead of coding each one separately</li>
+      <li>Read through LazyPredict documentation and examples to understand how to use it for my dataset</li>
+    </ul>
+    <h4>Materials / References Used</h4>
+    <ul>
+      <li><a href="https://pypi.org/project/lazypredict/" target="_blank" rel="noopener noreferrer">LazyPredict — official PyPI page and documentation</a></li>
+      <li><a href="https://towardsdatascience.com/lazy-predict-fit-and-evaluate-all-the-models-from-scikit-learn-with-a-single-line-of-code-7fe510c7281/" target="_blank" rel="noopener noreferrer">"Lazy Predict: Fit and Evaluate All the Models from Scikit-learn with a Single Line of Code" — Towards Data Science</a></li>
+      <li><a href="https://repositorium.sdum.uminho.pt/bitstream/1822/74125/1/automl_ijcnn.pdf" target="_blank" rel="noopener noreferrer">"A Comparison of AutoML Tools for Machine Learning, Deep Learning and XGBoost"</a> — benchmarks several AutoML tools and helped me understand how these libraries are evaluated in research</li>
+    </ul>
+    <h4>Reflection</h4>
+    <p>
+      This week I looked for a faster way to compare models instead of writing separate code for each one. I read a few papers on AutoML tools like TPOT, Auto-sklearn, and others, just to understand what options exist and how they differ. When I discussed this with my supervisor, he suggested I try LazyPredict, since it's simple and fits well with what I'm already doing in scikit-learn. It basically runs many models at once and gives back a ranked table of results, which will save me a lot of time compared to testing models one at a time like I did before.
+    </p>
+    <h4>Next Week's Plan</h4>
+    <p>
+      Next week, I'm planning to finalize my best-performing models using LazyPredict's comparison results, then use them to implement a full phoneme identifier instead of just the two-vowel classifier.
+    </p>
+    <div class="tags" style="margin-top:0.8rem;">
+      <span class="tag green">Tools</span>
+      <span class="tag blue">LazyPredict</span>
+      <span class="tag purple">Advisor Meeting</span>
+    </div>
+  </div>
+</div>
+
+
+
 
 
   <button class="add-week-btn" onclick="openModal()">&#65291; Add New Week Entry</button>
