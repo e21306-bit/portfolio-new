@@ -648,6 +648,122 @@ footer{border-top:1px solid var(--border);padding:1.5rem 2.5rem;text-align:cente
   </div>
 </div>
 
+  
+<div class="week-entry">
+  <div class="week-header">
+    <span class="week-badge">WEEK 11</span>
+    <span class="week-title-text">Machine Learning Fundamentals &amp; Motor Unit Physiology</span>
+    <span class="week-date-text">July 2026</span>
+    <button class="delete-btn" onclick="deleteWeek(this)">&#10005; Remove</button>
+  </div>
+  <div class="week-body">
+    <h4>Activities I Did</h4>
+    <ul>
+      <li>Started the Machine Learning Specialization on Coursera to fill the gaps in my ML background before going further with the model building</li>
+      <li>Learned how to manipulate, clean, and arrange raw data before feeding it into a model</li>
+      <li>Studied how to identify a good baseline model for a given task, and what parameters actually control its behaviour</li>
+      <li>Compared different classical models and understood when to pick one over another</li>
+      <li>Watched a few videos on motor units to understand the biological source of the EMG signal I'm working with</li>
+    </ul>
+    <h4>Materials / References Used</h4>
+    <ul>
+      <li><a href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" rel="noopener noreferrer">Machine Learning Specialization – Andrew Ng (Coursera, DeepLearning.AI &amp; Stanford)</a></li>
+      <li><a href="https://youtu.be/vXb0ZvkFkS8" target="_blank" rel="noopener noreferrer">Motor Unit Physiology – Video 1</a></li>
+      <li><a href="https://youtu.be/qTt_2oPI2kk" target="_blank" rel="noopener noreferrer">Motor Unit Physiology – Video 2</a></li>
+      <li><a href="https://youtu.be/il1ijMdN4e0" target="_blank" rel="noopener noreferrer">Motor Unit Physiology – Video 3</a></li>
+    </ul>
+    <h4>Reflection</h4>
+    <p>
+     This week was a necessary step back. Early into building my model, I recognized a gap in my understanding of the underlying machine learning concepts, so I paused development to strengthen this foundation through Andrew Ng's course. It proved valuable for understanding data cleaning practices and the reasoning behind why certain models suit certain problem types better than others. Alongside this, I reviewed several videos on motor unit physiology, since EMG signals are fundamentally the electrical signature of motor unit activity. Understanding this physiological basis felt essential before continuing to treat the data purely as numerical input without appreciating its origin.
+    </p>
+    <div class="tags" style="margin-top:0.8rem;">
+      <span class="tag green">ML Fundamentals</span>
+      <span class="tag blue">Motor Unit Physiology</span>
+      <span class="tag purple">Data Preprocessing</span>
+    </div>
+  </div>
+</div>
+
+<div class="week-entry">
+  <div class="week-header">
+    <span class="week-badge">WEEK 12</span>
+    <span class="week-title-text">Model Selection Continued &amp; CNNs Applied to My Own Model</span>
+    <span class="week-date-text">July 2026</span>
+    <button class="delete-btn" onclick="deleteWeek(this)">&#10005; Remove</button>
+  </div>
+  <div class="week-body">
+    <h4>Activities I Did</h4>
+    <ul>
+      <li>Continued the ML Specialization, focusing on how different models identify their parameters and how to choose hyperparameters properly</li>
+      <li>Started building my own model from scratch on Colab using the Gaddy dataset instead of relying on existing implementations</li>
+      <li>Learned what a neural network actually is at a fundamental level, moving beyond just calling library functions</li>
+      <li>Studied how CNNs behave and worked out how convolution over EMG signal windows maps to what I'm trying to do in my project</li>
+      <li>Watched the lecture videos on motor units uploaded to the FEELS site to reinforce what I'd already learned from YouTube</li>
+    </ul>
+    <h4>Materials / References Used</h4>
+    <ul>
+      <li><a href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" rel="noopener noreferrer">Machine Learning Specialization – Andrew Ng (Coursera, DeepLearning.AI &amp; Stanford)</a></li>
+      <li><a href="https://www.deeplearningbook.org/" target="_blank" rel="noopener noreferrer">Goodfellow, Bengio &amp; Courville, "Deep Learning" – Convolutional Networks chapter</a></li>
+      <li><a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener noreferrer">He et al., "Deep Residual Learning for Image Recognition" (ResNet)</a></li>
+      <li>Gaddy Silent Speech Dataset (Google Colab / Drive implementation notes)</li>
+      <li>Motor Unit lecture videos – FEELS course site</li>
+    </ul>
+    <h4>Reflection</h4>
+    <p>
+  This week, I focused on applying the concepts I had learned by building my own model in Colab instead of only following tutorials. This gave me a better understanding of how neural networks work and why a 1D CNN is well suited for EMG data. I also completed the motor unit lectures on FEELS, which reinforced and complemented the knowledge I had gained from the videos.
+
+    </p>
+    <div class="tags" style="margin-top:0.8rem;">
+      <span class="tag green">Neural Networks</span>
+      <span class="tag blue">CNN</span>
+      <span class="tag purple">Model Implementation</span>
+    </div>
+  </div>
+</div>
+
+<div class="week-entry">
+  <div class="week-header">
+    <span class="week-badge">WEEK 13</span>
+    <span class="week-title-text">Transformers, BiLSTM &amp; EMG Amplifier Design</span>
+    <span class="week-date-text">July 2026</span>
+    <button class="delete-btn" onclick="deleteWeek(this)">&#10005; Remove</button>
+  </div>
+  <div class="week-body">
+    <h4>Activities I Did</h4>
+    <ul>
+      <li>Studied the transformer architecture and the BiLSTM model, and worked out the key differences between them</li>
+      <li>Thought through how each of these could fit into my sentence-level recognition pipeline going forward</li>
+      <li>Started learning about EMG amplifier design</li>
+      <li>Looked into how language models can be used to improve recognition accuracy in a speech/EMG-to-text system</li>
+    </ul>
+    <h4>Materials / References Used</h4>
+    <ul>
+      <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Vaswani et al., "Attention Is All You Need" (Transformer)</a></li>
+      <li><a href="https://www.youtube.com/watch?v=zxQyTK8quyY" target="_blank" rel="noopener noreferrer">Transformer Neural Networks, Clearly Explained – StatQuest</a></li>
+      <li><a href="https://www.youtube.com/watch?v=PSs6nxngL6k" target="_blank" rel="noopener noreferrer">Attention for Neural Networks, Clearly Explained – StatQuest</a></li>
+      <li><a href="https://www.youtube.com/watch?v=4cvVX5b6hQ4" target="_blank" rel="noopener noreferrer">Difference Between LSTM and BiLSTM Models</a></li>
+      <li><a href="https://www.youtube.com/watch?v=k2NSm3MNdYg" target="_blank" rel="noopener noreferrer">Bidirectional RNN / BiLSTM / Bidirectional GRU – CampusX</a></li>
+      <li><a href="https://www.cs.toronto.edu/~graves/icml_2006.pdf" target="_blank" rel="noopener noreferrer">Graves et al., "Connectionist Temporal Classification" (CTC, used with BiLSTM)</a></li>
+      <li><a href="https://arxiv.org/abs/2106.01933" target="_blank" rel="noopener noreferrer">Gaddy &amp; Klein, "An Improved Model for Voicing Silent Speech" (CNN + BiLSTM architecture reference)</a></li>
+      <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5871105/" target="_blank" rel="noopener noreferrer">Review article on surface EMG instrumentation amplifier design and noise considerations</a></li>
+      <li><a href="https://www.youtube.com/watch?v=TMr25ouvpD4" target="_blank" rel="noopener noreferrer">EMG Sensor Circuit – Tutorial and Diagram (practical build walkthrough)</a></li>
+      <li><a href="https://www.youtube.com/watch?v=CfJM6AkkiQo" target="_blank" rel="noopener noreferrer">EMG Amplifier – Instrumentation Amplifier Lab Build</a></li>
+      <li><a href="https://web.stanford.edu/~jurafsky/slp3/" target="_blank" rel="noopener noreferrer">Jurafsky &amp; Martin, "Speech and Language Processing" – Language Modeling chapter</a></li>
+    </ul>
+    <h4>Reflection</h4>
+    <p>
+      This week I moved a level up from CNNs and looked into transformers and BiLSTMs, since the end goal for my project is sentence-level recognition, not just isolated phonemes. The big difference that stood out to me is that BiLSTM processes the sequence step by step in both directions, while transformers look at the whole sequence at once through attention, which explains why transformers scale better but need more data. I also started learning about EMG amplifier design this week, and on top of that, looking into how language models can be layered on top of a CTC-based decoder gave me a clearer picture of how my final CNN+BiLSTM+CTC system could be improved later.
+    </p>
+    <div class="tags" style="margin-top:0.8rem;">
+      <span class="tag green">Transformers</span>
+      <span class="tag blue">BiLSTM</span>
+      <span class="tag purple">EMG Amplifier Design</span>
+    </div>
+  </div>
+</div>
+
+
+
 
 
 
